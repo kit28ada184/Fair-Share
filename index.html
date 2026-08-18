@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairShare — Split expenses. Keep things fair.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="hero">
+      <p class="eyebrow">A shared tab for</p>
+      <h1 class="wordmark">FairShare</h1>
+      <p class="subhead">Split expenses. Keep things fair.</p>
+      <p class="tagline">Add your group, record what everyone paid, and FairShare works out who owes whom.</p>
+    </header>
+
+    <main class="board">
+
+      <!-- LEFT: input panel -->
+      <section class="panel card">
+
+        <div class="block">
+          <h2 class="block-title"><span class="num">01</span> Who's in the group?</h2>
+          <form id="person-form" class="row-form">
+            <input type="text" id="person-name" placeholder="Add a name, e.g. Priya" autocomplete="off" required />
+            <button type="submit" class="btn btn-ink">Add</button>
+          </form>
+          <ul id="people-list" class="chip-list" aria-live="polite"></ul>
+          <p id="people-empty" class="empty-hint">No one's in the group yet. Add at least two people.</p>
+
+          <div id="whoami-wrap" class="whoami-wrap" style="display:none;">
+            <label for="whoami-select">You are</label>
+            <select id="whoami-select"></select>
+          </div>
+        </div>
+
+        <div class="block">
+          <h2 class="block-title"><span class="num">02</span> Add an expense</h2>
+          <form id="expense-form" class="expense-form">
+            <div class="field">
+              <label for="expense-desc">What did you spend on?</label>
+              <input type="text" id="expense-desc" placeholder="Goa dinner, petrol, chai, groceries…" autocomplete="off" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="expense-amount">Amount (₹)</label>
+                <div class="amount-wrap">
+                  <span class="currency">₹</span>
+                  <input type="number" id="expense-amount" placeholder="0" min="0" step="0.01" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="expense-payer">Paid by</label>
+                <select id="expense-payer" required>
+                  <option value="" disabled selected>Select who paid</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Category <span class="optional">(optional)</span></label>
+              <div id="category-list" class="category-list"></div>
+            </div>
+
+            <div class="field">
+              <label>Split between</label>
+              <div id="split-checkboxes" class="checkbox-list"></div>
+            </div>
+
+            <button type="submit" class="btn btn-ink btn-full">Add expense</button>
+          </form>
+          <p id="expense-empty" class="empty-hint">Add at least two people before logging an expense.</p>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: summary + settle up -->
+      <section class="side-wrap">
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-icon">🧾</span>
+            <span class="card-title">Expense summary</span>
+          </div>
+          <div class="card-subrow">
+            <span id="expense-count">0 expenses</span>
+            <span id="expense-total">₹0 total</span>
+          </div>
+
+          <ul id="expense-list" class="expense-list"></ul>
+          <p id="expense-list-empty" class="empty-hint">Logged expenses will show up here.</p>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <div class="balance-row">
+            <div class="balance-item">
+              <p class="balance-label">Your balance</p>
+              <p id="your-balance" class="balance-value">Add people to see this</p>
+            </div>
+            <div class="balance-item balance-item-right">
+              <p class="balance-label">Group balance</p>
+              <button id="view-details-btn" class="link-btn">View details <span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card settle-card">
+          <div class="card-head">
+            <span class="card-icon">₹</span>
+            <span class="card-title">Settle up</span>
+          </div>
+          <p id="settle-sub" class="card-subrow settle-sub">Add expenses to see who owes who.</p>
+
+          <div id="settle-body"></div>
+
+          <button id="reset-btn" class="btn btn-outline btn-full reset-btn">Clear expenses</button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="page-foot">
+      <p>Built with HTML, CSS &amp; vanilla JS · Runs entirely in your browser, nothing is sent anywhere.</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
